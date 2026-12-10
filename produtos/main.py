@@ -1,18 +1,22 @@
+import os
 from flask import Flask, render_template
+from pymongo import MongoClient
 
 app = Flask(__name__)
-produtos = [
-    {"nome": "Sapatilhas", "preco": "49,90"},
-    {"nome": "Botas", "preco": "79,90"},
-]
+uri = os.getenv("MONGO_URI", "mongodb://mongo:27017/")
+cliente = MongoClient(uri, serverSelectionTimeoutMS=3000)
+colecao = cliente["loja"]["produtos"]
+
+def obter_produtos():
+    return [d["nome"] for d in colecao.find({}, {"_id": 0, "nome": 1})]
 
 @app.get("/produtos")
 def listar_produtos():
-    return {"produtos": produtos}
+    return {"produtos": obter_produtos()}
 
 @app.get("/")
 def pagina_inicial():
-    return render_template("index.html", produtos=produtos)
+    return render_template("index.html", produtos=obter_produtos())
 
 @app.get("/produtos")
 def listar_produtos():
@@ -39,4 +43,3 @@ def adicionar_produto():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0")
-    
