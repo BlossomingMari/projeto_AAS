@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento confirmado</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page">
+
+  <main class="main">
+    <div class="main-in">
+      <p class="logo">Nome da Loja</p>
+      <nav class="crumbs" aria-label="Passos da compra">
+        <a href="#">Carrinho</a><i>›</i>
+        <a href="#">Dados</a><i>›</i>
+        <a href="#">Envio</a><i>›</i>
+        <span aria-current="step">Pagamento</span>
+      </nav>
+
+      <section class="confirm">
+        <svg class="check" viewBox="0 0 104 104" fill="none" aria-hidden="true">
+          <circle cx="52" cy="52" r="48" stroke="#88D997" stroke-width="6"/>
+          <path d="M30 54l16 16 28-32" stroke="#769B33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>Pagamento confirmado</h1>
+        <p class="order">ENCOMENDA #2039</p>
+        <p class="msg">Obrigado pela tua compra, Nome. A tua encomenda está confirmada e será enviada em 2 dias. Fica atento ao teu email para receberes as atualizações da encomenda.</p>
+        <a class="btn" href="#">Voltar à loja</a>
+        <a class="print" href="#" onclick="window.print();return false;">Imprimir recibo</a>
+      </section>
+    </div>
+  </main>
+
+  <aside class="side" aria-label="Resumo da encomenda">
+    <div class="side-in">
+      <div class="item">
+        <div class="thumb"><span class="qty" aria-label="Quantidade">1</span>imagem do produto</div>
+        <div><h3>Nome do sapato</h3><div class="price">49,99 €</div></div>
+      </div>
+
+      <div class="resumo">
+        <div class="sum"><span>Subtotal</span><span>49,99 €</span></div>
+        <div class="sum"><span>Envio</span><span>Grátis</span></div>
+        <div class="total"><span>Pago</span><strong>49,99 €</strong></div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+</body>
+</html>

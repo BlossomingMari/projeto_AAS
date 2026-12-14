@@ -16,6 +16,12 @@ services:
       - target: 5000
         published: "5001-5002"
 
+  api-pagamentos:
+    build: ./pagamentos
+    ports:
+      - target: 5000
+        published: "5003-5004"
+
   mongo:
     image: mongo:8
     volumes:

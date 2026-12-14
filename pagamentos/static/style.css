@@ -96,10 +96,12 @@ body{
 .row+.row{
     border-top:1px solid var(--line)
 }
+
 .row dt{
     color:#6b5a4d;
     min-width:64px
 }
+
 .row dd{
     margin:0;
     flex:1
@@ -315,3 +317,53 @@ input::placeholder{
   .side{order:-1;padding:24px}
   .fields.two{grid-template-columns:1fr}
 }
+
+/* ---- Página de confirmação ---- */
+.confirm{
+    text-align:center
+}
+
+.check{
+    width:104px;
+    height:104px;
+    margin:0 auto 24px;
+    display:block
+}
+
+.confirm h1{
+    margin:0 0 8px;
+    font-size:1.8rem;
+    color:var(--brown)
+}
+
+.order{
+    color:var(--gold);
+    font-size:.9rem;
+    letter-spacing:.04em;
+    margin:0 0 24px
+}
+
+.msg{
+    color:#5a4a3f;
+    margin:0 0 32px
+}
+
+.confirm .btn{
+    display:inline-block;
+    text-decoration:none;
+    width:100%;
+    max-width:265px
+}
+
+.confirm .print{
+    display:block;
+    margin-top:24px;
+    color:var(--gold)
+}
+
+.resumo{
+    margin-top:96px;
+    border-top:1px solid var(--line);
+    padding-top:24px
+}
+
