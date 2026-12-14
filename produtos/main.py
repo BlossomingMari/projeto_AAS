@@ -1,5 +1,6 @@
+
 import os
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify, request
 from pymongo import MongoClient
 
 app = Flask(__name__)
@@ -8,7 +9,7 @@ cliente = MongoClient(uri, serverSelectionTimeoutMS=3000)
 colecao = cliente["loja"]["produtos"]
 
 def obter_produtos():
-    return [d["nome"] for d in colecao.find({}, {"_id": 0, "nome": 1})]
+    return list(colecao.find({}, {"_id": 0, "nome": 1, "preco": 1, "imagem": 1}))
 
 @app.get("/produtos")
 def listar_produtos():
@@ -16,11 +17,8 @@ def listar_produtos():
 
 @app.get("/")
 def pagina_inicial():
-    return render_template("index.html", produtos=obter_produtos())
-
-@app.get("/produtos")
-def listar_produtos():
-    return jsonify(produtos)
+    lista = obter_produtos()
+    return render_template("produtos.html", produtos=lista, populares=lista[:4])
 
 @app.get("/produtos/<int:id>")
 def ver_produto(id):

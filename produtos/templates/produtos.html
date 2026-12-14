@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produtos</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#">Nome da Loja</a>
+    <nav><a href="#produtos">Descobrir</a><a href="#sobre">Sobre</a><a href="#contacto">Contacto</a></nav>
+    <div class="icons">
+      <a href="#" aria-label="Conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></a>
+      <a href="#" aria-label="Carrinho"><svg viewBox="0 0 24 24"><path d="M3 4h3l3 11h9l3-8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-box">
+    <h1>Sapatos para cada passo</h1>
+    <p>Conforto, qualidade e estilo para acompanhar todos os teus momentos.</p>
+    <a class="btn" href="#produtos">Descobrir a coleção</a>
+  </div>
+</section>
+
+<section class="sec" id="produtos">
+  <div class="wrap">
+    <h2>Produtos</h2>
+    <p class="sub">Escolhe para ti ou para quem mais gostas</p>
+    <div class="grid">
+      {% for p in produtos %}
+      <a class="card" href="#">
+        <div class="pimg">{% if p.imagem %}<img src="{{ url_for('static', filename=p.imagem) }}" alt="{{ p.nome }}">{% else %}<span>imagem</span>{% endif %}</div>
+        <div class="pinfo"><span>{{ p.nome }}</span><strong>{{ p.preco }} €</strong></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec grey" id="sobre">
+  <div class="wrap about">
+    <div>
+      <h2 class="left">Qualidade que se sente</h2>
+      <p class="sub left">Feitos a pensar no teu conforto e bem-estar</p>
+      <ul class="checks">
+        <li><b>Sustentável:</b> materiais reciclados e produção responsável.</li>
+        <li><b>Confortável:</b> palmilhas pensadas para o dia a dia.</li>
+        <li><b>Resistente:</b> feitos para durar muitas estações.</li>
+        <li><b>Versátil:</b> modelos para todas as ocasiões.</li>
+      </ul>
+      <a class="btn" href="#">Saber mais</a>
+    </div>
+    <div class="about-img">imagem</div>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap">
+    <h2>Testemunhos</h2>
+    <p class="sub">Algumas opiniões dos nossos clientes</p>
+    <div class="grid three">
+      <figure class="quote"><span class="stars" aria-label="4 estrelas">★★★★☆</span><blockquote>“Muito confortáveis, uso todos os dias!”</blockquote><figcaption>Luísa</figcaption></figure>
+      <figure class="quote"><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“Recomendo a toda a gente.”</blockquote><figcaption>Eduardo</figcaption></figure>
+      <figure class="quote"><span class="stars" aria-label="4 estrelas">★★★★☆</span><blockquote>“Parecem ainda melhores ao vivo.”</blockquote><figcaption>Marta</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Populares</h2>
+    <p class="sub">Os mais vendidos que podem interessar-te</p>
+    <div class="grid">
+      {% for p in populares %}
+      <a class="card" href="#">
+        <div class="pimg">{% if p.imagem %}<img src="{{ url_for('static', filename=p.imagem) }}" alt="{{ p.nome }}">{% else %}<span>imagem</span>{% endif %}</div>
+        <div class="pinfo"><span>{{ p.nome }}</span><strong>{{ p.preco }}</strong></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap foot">
+    <div><p class="logo light">Nome da Loja</p><p class="small">Os teus sapatos para todos os momentos.</p></div>
+    <div><h4>Descobrir</h4><a href="#">Novidades</a><a href="#">Mais procurados</a><a href="#">Mais vendidos</a></div>
+    <div><h4>Sobre</h4><a href="#">Ajuda</a><a href="#">Envios</a><a href="#">Parcerias</a></div>
+    <div><h4>Informações</h4><a href="#">Contacto</a><a href="#">Privacidade</a><a href="#">Termos e condições</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
