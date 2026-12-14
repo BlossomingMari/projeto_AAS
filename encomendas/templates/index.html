@@ -1,11 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candleaf — Your Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
-    
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand-logo" aria-label="Xapatus Home">
+                <span class="logo-circle">
+                    <img src="img/tenis.png" alt="Logo Xapatus" class="logo-img" />
+                </span>
+                <span class="brand-name">Xapatus</span>
+            </a>
+            <nav class="main-nav" aria-label="Navegação principal">
+                <div class="nav-dropdown" id="discoveryDropdown">
+                    <button type="button" class="nav-link dropdown-toggle" id="discoveryBtn" aria-expanded="false">
+            Discovery
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+                    <div class="dropdown-menu" id="discoveryMenu">
+                        <p class="dropdown-heading">Adicionar ao carrinho</p>
+                        <button type="button" class="dropdown-item" data-id="spiced-mint" data-name="Spiced Mint Candleaf®" data-price="9.99" data-color="#88D997">
+              <span>Spiced Mint Candleaf®</span>
+                <span class="item-tag">$ 9.99</span>
+                </button>
+                        <button type="button" class="dropdown-item" data-id="sweet-strawberry" data-name="Sweet Strawberry Candleaf®" data-price="11.50" data-color="#A9EFE4">
+              <span>Sweet Strawberry Candleaf®</span>
+              <span class="item-tag">$ 11.50</span>
+            </button>
+                        <button type="button" class="dropdown-item" data-id="warm-cinnamon" data-name="Warm Cinnamon Candleaf®" data-price="10.99" data-color="#816000">
+              <span>Warm Cinnamon Candleaf®</span>
+              <span class="item-tag">$ 10.99</span>
+            </button>
+                    </div>
+                </div>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact us</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn" aria-label="Conta de utilizador" id="profileBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+
+                <button type="button" class="icon-btn cart-btn" aria-label="Carrinho de compras" id="cartIconBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">1</span>
+        </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="cart-main">
+        <div class="container">
+            <div class="cart-title-block">
+                <h1>Your cart items</h1>
+                <a href="#" class="back-link" id="backToShoppingBtn">Back to shopping</a>
+            </div>
+
+            <!-- Cart Table -->
+            <section class="cart-section" aria-label="Itens no carrinho">
+                <div class="cart-table-header">
+                    <div class="col-product">Product</div>
+                    <div class="col-price">Price</div>
+                    <div class="col-qty">Quantity</div>
+                    <div class="col-total">Total</div>
+                </div>
+
+                <div id="cartItemsContainer" class="cart-items-list">
+                    <!-- Renderizado dinamicamente via script.js -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyCartState" class="empty-cart hidden">
+                    <p>O teu carrinho está vazio.</p>
+                    <button type="button" class="btn-checkout" id="restoreSampleBtn">Repor Spiced Mint Candleaf®</button>
+                </div>
+
+                <!-- Cart Summary & Checkout -->
+                <div class="cart-footer-bar" id="cartFooterBar">
+                    <div class="subtotal-box">
+                        <div class="subtotal-row">
+                            <span class="subtotal-label">Sub-total</span>
+                            <span class="subtotal-amount" id="subtotalAmount">$ 9.99</span>
+                        </div>
+                        <p class="tax-note">Tax and shipping cost will be calculated later</p>
+                    </div>
+                    <button type="button" class="btn-checkout" id="checkoutBtn">Check-out</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <hr class="footer-divider" />
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <span class="footer-logo-circle">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.5 6.2 6 10.5 6 13.5C6 16.8137 8.68629 19.5 12 19.5C15.3137 19.5 18 16.8137 18 13.5C18 10.5 16.5 6.2 12 3Z" fill="#74371C"/>
+                <path d="M12 8V21M12 13L9.5 10.5M12 15.5L14.5 13" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+                        <span class="footer-brand-name">Xapatus</span>
+                    </a>
+                    <p class="footer-tagline">
+                        Your natural candle made for<br /> your home and for your wellness.
+                    </p>
+                </div>
+
+                <div class="footer-columns">
+                    <div class="footer-col">
+                        <h3>Discovery</h3>
+                        <ul>
+                            <li><a href="#">New season</a></li>
+                            <li><a href="#">Most searched</a></li>
+                            <li><a href="#">Most selled</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col" id="about">
+                        <h3>About</h3>
+                        <ul>
+                            <li><a href="#">Help</a></li>
+                            <li><a href="#">Shipping</a></li>
+                            <li><a href="#">Affiliate</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Info</h3>
+                        <ul>
+                            <li><a href="#">Contact us</a></li>
+                            <li><a href="#">Privacy Policies</a></li>
+                            <li><a href="#">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span id="toastMessage">Produto atualizado</span>
+        <button type="button" class="toast-undo hidden" id="toastUndoBtn">Desfazer</button>
+    </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
