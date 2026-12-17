@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Xapatus - Perfil</title>
+</head>
+<body>
+    
+    <h2>A Minha Conta</h2>
+    <form id="perfilForm">
+        <label>Nome:</label><br>
+        <input type="text" id="nome" required><br><br>
+        <label>Email:</label><br>
+        <input type="email" id="email" disabled><br><br>
+        <label>Morada de Entrega:</label><br>
+        <input type="text" id="morada"><br><br>
+        <label>Nova Password (deixa vazio para manter):</label><br>
+        <input type="password" id="password"><br><br>
+        <button type="submit">Guardar Alterações</button>
+    <p><a href="http://localhost:5001" target="_blank">Catálogo</a></p>
+
+    </form>
+    <br>
+    <button onclick="eliminarConta()" style="color: red;">Eliminar Conta</button>
+    <button onclick="logout()">Sair</button>
+    <p id="msg"></p>
+
+    <hr>
+    <h3>O Meu Carrinho / Encomendas Pendentes</h3>
+    <ul id="listaCarrinho"><li>A carregar...</li></ul>
+
+    <hr>
+    <h3>As Minhas Compras (Histórico de Encomendas)</h3>
+    <ul id="listaCompras"><li>A carregar...</li></ul>
+
+    <hr>
+    <h3>Os Meus Pagamentos</h3>
+    <ul id="listaPagamentos"><li>A carregar...</li></ul>
+
+    <script>
+        const userId = localStorage.getItem("user_id");
+        if (!userId) window.location.href = "/";
+
+        async function carregarTudo() {
+            const resUser = await fetch(`/api/users/${userId}`);
+            if (resUser.ok) {
+                const user = await resUser.json();
+                document.getElementById("nome").value = user.nome;
+                document.getElementById("email").value = user.email;
+                document.getElementById("morada").value = user.morada || "";
+            }
+
+            const resResumo = await fetch(`/api/users/${userId}/resumo`);
+            if (resResumo.ok) {
+                const dados = await resResumo.json();
+                const pendentes = dados.encomendas.filter(e => e.estado === "pendente" || e.estado === "carrinho");
+                const compradas = dados.encomendas.filter(e => e.estado !== "pendente" && e.estado !== "carrinho");
+
+                document.getElementById("listaCarrinho").innerHTML = pendentes.length
+                    ? pendentes.map(e => `<li>${e.produto_nome || e.produto_id} | Tam: ${e.tamanho} | Qtd: ${e.quantidade} - <b>${e.estado}</b> <button onclick="pagar('${e._id}', ${e.preco_total || 0})">Pagar</button></li>`).join("")
+                    : "<li>O carrinho está vazio (ou serviço de encomendas offline).</li>";
+
+                document.getElementById("listaCompras").innerHTML = compradas.length
+                    ? compradas.map(e => `<li>Encomenda #${e._id} - ${e.produto_nome || e.produto_id} (Tam: ${e.tamanho}) - <b>${e.estado}</b></li>`).join("")
+                    : "<li>Ainda não tens compras concluídas.</li>";
+
+                document.getElementById("listaPagamentos").innerHTML = dados.pagamentos.length
+                    ? dados.pagamentos.map(p => `<li>Pagamento #${p._id} - Valor: ${p.valor}€ - Estado: <b>${p.estado}</b></li>`).join("")
+                    : "<li>Sem registos de pagamento.</li>";
+            }
+        }
+        carregarTudo();
+
+        async function pagar(encomenda_id, valor) {
+            const res = await fetch(`/api/users/${userId}/pagar`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ encomenda_id, valor })
+            });
+            const data = await res.json();
+            alert(res.ok ? "Pagamento efetuado!" : (data.erro || "Erro no pagamento"));
+            if (res.ok) carregarTudo();
+        }
+
+        document.getElementById("perfilForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const res = await fetch(`/api/users/${userId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    nome: document.getElementById("nome").value,
+                    morada: document.getElementById("morada").value,
+                    password: document.getElementById("password").value
+                })
+            });
+            if (res.ok) document.getElementById("msg").innerText = "Dados atualizados com sucesso!";
+        });
+
+        async function eliminarConta() {
+            if (!confirm("Tens a certeza que queres eliminar a tua conta?")) return;
+            const res = await fetch(`/api/users/${userId}`, { method: "DELETE" });
+            if (res.ok) logout();
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "/";
+        }
+    </script>
+</body>
+</html>
