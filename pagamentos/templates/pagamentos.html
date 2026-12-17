@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page">
+
+  <main class="main">
+    <div class="main-in">
+      <p class="logo">Nome da Loja</p>
+      <nav class="crumbs" aria-label="Passos da compra">
+        <a href="#">Carrinho</a><i>›</i>
+        <a href="#">Dados</a><i>›</i>
+        <a href="#">Envio</a><i>›</i>
+        <span aria-current="step">Pagamento</span>
+      </nav>
+
+      <dl class="box" style="margin:0">
+        <div class="row"><dt>Contacto</dt><dd>email@exemplo.pt</dd><a href="#">Editar</a></div>
+        <div class="row"><dt>Enviar para</dt><dd>Rua Exemplo 23, 1000-000 Lisboa, Portugal</dd><a href="#">Editar</a></div>
+        <div class="row"><dt>Método</dt><dd>Envio standard - Grátis</dd><a href="#">Editar</a></div>
+      </dl>
+
+      <form action="/pagamentos" method="post">
+        <h2>Método de pagamento</h2>
+        <div class="box">
+          <div class="pay-head">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="5" width="26" height="18" rx="3" fill="#74371C"/><rect x="1" y="9" width="26" height="4" fill="#A9EFE4"/><rect x="4" y="17" width="6" height="2.5" rx="1" fill="#88D997"/></svg>
+            Cartão de crédito
+          </div>
+          <div class="fields">
+            <div><label for="num">Número do cartão</label><input id="num" name="numero" type="text" inputmode="numeric" autocomplete="cc-number"></div>
+            <div><label for="nome">Nome do titular</label><input id="nome" name="titular" type="text" autocomplete="cc-name"></div>
+            <div class="fields two" style="padding:0">
+              <div><label for="val">Validade (MM/AA)</label><input id="val" name="validade" type="text" autocomplete="cc-exp" placeholder="MM/AA"></div>
+              <div><label for="cvv">CVV</label><input id="cvv" name="cvv" type="text" inputmode="numeric" autocomplete="cc-csc"></div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Dados fiscais</h2>
+        <div><label for="nif">NIF (opcional)</label><input id="nif" name="nif" type="text" inputmode="numeric"></div>
+
+        <h2>Morada de faturação</h2>
+        <div class="box">
+          <label class="radio"><input type="radio" name="faturacao" value="igual" checked> Igual à morada de envio</label>
+          <label class="radio"><input type="radio" name="faturacao" value="outra"> Usar outra morada para faturação</label>
+        </div>
+
+        <div class="actions">
+          <a href="#">Voltar ao envio</a>
+          <button class="btn" type="submit">Pagar agora</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <aside class="side" aria-label="Resumo da encomenda">
+    <div class="side-in">
+      <div class="item">
+        <div class="thumb"><span class="qty" aria-label="Quantidade">1</span>imagem do produto</div>
+        <div><h3>Nome do sapato</h3><div class="price">49,99 €</div></div>
+      </div>
+
+      <div class="coupon">
+        <input type="text" placeholder="Código de desconto" aria-label="Código de desconto">
+        <button class="btn" type="button">Aplicar</button>
+      </div>
+
+      <div class="sum"><span>Subtotal</span><span>49,99 €</span></div>
+      <div class="sum"><span>Envio</span><span>Grátis</span></div>
+      <div class="total"><span>Total</span><strong>49,99 €</strong></div>
+    </div>
+  </aside>
+
+</div>
+</body>
+</html>
