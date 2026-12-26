@@ -1,11 +1,14 @@
 services:
+
   api-produtos:
     build: ./produtos
     environment:
       - MONGO_URI=mongodb://mongo:27017/
     ports:
       - target: 5000
-        published: "5001-5002"
+        published: "5001"
+    volumes:
+      - ./style.css:/static/style.css:ro
 
   api-utilizadores:
     build: ./utilizadores
@@ -14,13 +17,25 @@ services:
       - SECRET_KEY=secret_key
     ports:
       - target: 5000
-        published: "5003"
+        published: "5002"
+    volumes:
+      - ./style.css:/static/style.css:ro
 
   api-pagamentos:
     build: ./pagamentos
     ports:
       - target: 5000
-        published: "5003-5004"
+        published: "5003"
+    volumes:
+      - ./style.css:/static/style.css:ro
+
+  api-encomendas:
+    build: ./encomendas
+    ports:
+      - target: 5000
+        published: "5004"
+    volumes:
+      - ./style.css:/static/style.css:ro
 
   mongo:
     image: mongo:8

@@ -2,84 +2,130 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pagamento</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='pagamentos.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagamento</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='pagamentos.css') }}">
 </head>
+
 <body>
-<div class="page">
+  <!-- navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="#" class="navbar-logo">Xapatus</a>
+      <ul class="navbar-menu">
+        <li><a href="#produtos">Descobrir</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="icons">
+        <a href="#" aria-label="Conta">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+        </a>
+        <a href="#" aria-label="Carrinho">
+          <svg viewBox="0 0 24 24"><path d="M3 4h3l3 11h9l3-8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav><!-- main - a div class é para dividir a página ao meio -->
+  <div class="page">
+    <main class="main">
+      <div class="main-in">
+        <p class="logo">Nome da Loja</p>
+        <nav class="crumbs" aria-label="Passos da compra">
+          <a href="#">Carrinho</a><i>›</i>
+          <a href="#">Dados</a><i>›</i>
+          <a href="#">Envio</a><i>›</i>
+          <span aria-current="step">Pagamento</span>
+        </nav>
 
-  <main class="main">
-    <div class="main-in">
-      <p class="logo">Nome da Loja</p>
-      <nav class="crumbs" aria-label="Passos da compra">
-        <a href="#">Carrinho</a><i>›</i>
-        <a href="#">Dados</a><i>›</i>
-        <a href="#">Envio</a><i>›</i>
-        <span aria-current="step">Pagamento</span>
-      </nav>
+        <dl class="box" style="margin:0">
+          <div class="row"><dt>Contacto</dt><dd>email@exemplo.pt</dd><a href="#">Editar</a></div>
+          <div class="row"><dt>Enviar para</dt><dd>Rua Exemplo 23, 1000-000 Lisboa, Portugal</dd><a href="#">Editar</a></div>
+          <div class="row"><dt>Método</dt><dd>Envio standard - Grátis</dd><a href="#">Editar</a></div>
+        </dl>
 
-      <dl class="box" style="margin:0">
-        <div class="row"><dt>Contacto</dt><dd>email@exemplo.pt</dd><a href="#">Editar</a></div>
-        <div class="row"><dt>Enviar para</dt><dd>Rua Exemplo 23, 1000-000 Lisboa, Portugal</dd><a href="#">Editar</a></div>
-        <div class="row"><dt>Método</dt><dd>Envio standard - Grátis</dd><a href="#">Editar</a></div>
-      </dl>
-
-      <form action="/pagamentos" method="post">
-        <h2>Método de pagamento</h2>
-        <div class="box">
-          <div class="pay-head">
-            <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="5" width="26" height="18" rx="3" fill="#74371C"/><rect x="1" y="9" width="26" height="4" fill="#A9EFE4"/><rect x="4" y="17" width="6" height="2.5" rx="1" fill="#88D997"/></svg>
-            Cartão de crédito
-          </div>
-          <div class="fields">
-            <!-- dados a introduzir que são obrigatórios -->
-            <div><label for="num">Número do cartão</label><input id="num" name="numero" type="text" inputmode="numeric" autocomplete="cc-number" required></div>
-            <div><label for="nome">Nome do titular</label><input id="nome" name="titular" type="text" autocomplete="cc-name" required></div>
-            <div class="fields two" style="padding:0">
-              <div><label for="val">Validade (MM/AA)</label><input id="val" name="validade" type="text" autocomplete="cc-exp" placeholder="MM/AA" required></div>
-              <div><label for="cvv">CVV</label><input id="cvv" name="cvv" type="text" inputmode="numeric" autocomplete="cc-csc" required></div>
+        <form action="/pagamentos" method="post">
+          <h2>Método de pagamento</h2>
+          <div class="box">
+            <div class="pay-head">
+              <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="5" width="26" height="18" rx="3" fill="#74371C"/><rect x="1" y="9" width="26" height="4" fill="#A9EFE4"/><rect x="4" y="17" width="6" height="2.5" rx="1" fill="#88D997"/></svg>
+              Cartão de crédito
             </div>
+            <div class="fields">
+              <!-- dados a introduzir que são obrigatórios -->
+              <div><label for="num">Número do cartão</label><input id="num" name="numero" type="text" inputmode="numeric" autocomplete="cc-number" required></div>
+              <div><label for="nome">Nome do titular</label><input id="nome" name="titular" type="text" autocomplete="cc-name" required></div>
+              <div class="fields two" style="padding:0">
+                <div><label for="val">Validade (MM/AA)</label><input id="val" name="validade" type="text" autocomplete="cc-exp" placeholder="MM/AA" required></div>
+                <div><label for="cvv">CVV</label><input id="cvv" name="cvv" type="text" inputmode="numeric" autocomplete="cc-csc" required></div>
+              </div>
+            </div>
+          </div><!-- nif és opcional -->
+          
+          <h2>Dados fiscais</h2>
+          <div><label for="nif">NIF (opcional)</label><input id="nif" name="nif" type="text" inputmode="numeric"></div>
+          <h2>Morada de faturação</h2>
+          <div class="box">
+            <label class="radio"><input type="radio" name="faturacao" value="igual" checked> Igual à morada de envio</label>
+            <label class="radio"><input type="radio" name="faturacao" value="outra"> Usar outra morada para faturação</label>
           </div>
-        </div>
-        <!-- nif és opcional -->
-        <h2>Dados fiscais</h2>
-        <div><label for="nif">NIF (opcional)</label><input id="nif" name="nif" type="text" inputmode="numeric"></div>
-
-        <h2>Morada de faturação</h2>
-        <div class="box">
-          <label class="radio"><input type="radio" name="faturacao" value="igual" checked> Igual à morada de envio</label>
-          <label class="radio"><input type="radio" name="faturacao" value="outra"> Usar outra morada para faturação</label>
-        </div>
-
-        <div class="actions">
-          <a href="#">Voltar ao envio</a>
-          <button class="btn" type="submit">Pagar agora</button>
-        </div>
-      </form>
-    </div>
-  </main>
-
-  <aside class="side" aria-label="Resumo da encomenda">
-    <div class="side-in">
-      <div class="item">
-        <div class="thumb"><span class="qty" aria-label="Quantidade">1</span>imagem do produto</div>
-        <div><h3>Nome do sapato</h3><div class="price">49,99 €</div></div>
+          
+          <div class="actions">
+            <a href="#">Voltar ao envio</a>
+            <button class="btn" type="submit">Pagar agora</button>
+          </div>
+        </form>
       </div>
+    </main>
+    
+    <aside class="side" aria-label="Resumo da encomenda">
+      <div class="side-in">
+        <div class="item">
+          <div class="thumb"><span class="qty" aria-label="Quantidade">1</span>imagem do produto</div>
+          <div><h3>Nome do sapato</h3><div class="price">49,99 €</div></div>
+        </div>
 
-      <div class="coupon">
-        <input type="text" placeholder="Código de desconto" aria-label="Código de desconto">
-        <button class="btn" type="button">Aplicar</button>
+        <div class="coupon">
+          <input type="text" placeholder="Código de desconto" aria-label="Código de desconto">
+          <button class="btn" type="button">Aplicar</button>
+        </div>
+
+        <div class="sum"><span>Subtotal</span><span>49,99 €</span></div>
+        <div class="sum"><span>Envio</span><span>Grátis</span></div>
+        <div class="total"><span>Total</span><strong>49,99 €</strong></div>
       </div>
-
-      <div class="sum"><span>Subtotal</span><span>49,99 €</span></div>
-      <div class="sum"><span>Envio</span><span>Grátis</span></div>
-      <div class="total"><span>Total</span><strong>49,99 €</strong></div>
+    </aside>
+  </div>
+  
+  <!-- footer -->
+  <footer class="footer" id="contacto">
+    <div class="wrap foot">
+      <div>
+        <p class="logo light">Nome da Loja</p>
+        <p class="small">Os teus sapatos para todos os momentos.</p>
+      </div>
+      <div>
+        <h4>Descobrir</h4>
+        <a href="#">Novidades</a>
+        <a href="#">Mais procurados</a>
+        <a href="#">Mais vendidos</a>
+      </div>
+      <div>
+        <h4>Sobre</h4>
+        <a href="#">Ajuda</a>
+        <a href="#">Envios</a>
+        <a href="#">Parcerias</a>
+      </div>
+      <div>
+        <h4>Informações</h4>
+        <a href="#">Contacto</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Termos e condições</a>
+      </div>
     </div>
-  </aside>
+  </footer>
 
-</div>
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 import os
 from flask import Flask, render_template, jsonify, request
 from pymongo import MongoClient
@@ -22,21 +21,22 @@ def pagina_inicial():
 
 @app.get("/produtos/<int:id>")
 def ver_produto(id):
-    for p in produtos:
-        if p["id"] == id:
-            return jsonify(p)
+    p = colecao.find_one({"id": id}, {"_id": 0})
+    if p:
+        return jsonify(p)
     return jsonify({"error": "Produto não encontrado"}), 404
 
 @app.post("/produtos")
 def adicionar_produto():
     dados = request.get_json()
+    ultimo = colecao.find_one({"id": {"$exists": True}}, sort=[("id", -1)])
     novo = {
-        "id": max([p["id"] for p in produtos], default=0) + 1,
+        "id": ultimo["id"] + 1 if ultimo else 1,
         "nome": dados["nome"],
         "preco": dados["preco"],
         "tamanhos": dados.get("tamanhos", []),
     }
-    produtos.append(novo)
+    colecao.insert_one(novo.copy())
     return jsonify(novo), 201
 
 if __name__ == "__main__":
