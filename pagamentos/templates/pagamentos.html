@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pagamento</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='pagamentos.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -34,6 +35,7 @@
             Cartão de crédito
           </div>
           <div class="fields">
+            <!-- dados a introduzir que são obrigatórios -->
             <div><label for="num">Número do cartão</label><input id="num" name="numero" type="text" inputmode="numeric" autocomplete="cc-number" required></div>
             <div><label for="nome">Nome do titular</label><input id="nome" name="titular" type="text" autocomplete="cc-name" required></div>
             <div class="fields two" style="padding:0">
@@ -42,9 +44,9 @@
             </div>
           </div>
         </div>
-
+        <!-- nif és opcional -->
         <h2>Dados fiscais</h2>
-        <div><label for="nif">NIF (opcional)</label><input id="nif" name="nif" type="text" inputmode="numeric" required></div>
+        <div><label for="nif">NIF (opcional)</label><input id="nif" name="nif" type="text" inputmode="numeric"></div>
 
         <h2>Morada de faturação</h2>
         <div class="box">

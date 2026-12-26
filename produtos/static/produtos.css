@@ -38,12 +38,15 @@ a{
 
 
 /* topo */
-.top{
+.navbar{
     background:#fff;
     border-bottom:1px solid #eee
 }
 
-.nav{
+.navbar-container{
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 24px;
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -51,6 +54,7 @@ a{
     gap:16px
 }
 
+.navbar-logo,
 .logo{
     font-weight:700;
     font-size:1.2rem;
@@ -63,13 +67,16 @@ a{
     margin:0 0 8px
 }
 
-.nav nav{
+.navbar-menu{
     display:flex;
     gap:32px;
-    font-size:.9rem
+    font-size:.9rem;
+    list-style:none;
+    margin:0;
+    padding:0
 }
 
-.nav nav a:hover{
+.navbar-menu a:hover{
     color:var(--gold)
 }
 
@@ -303,7 +310,7 @@ footer{
 }
 
 @media (max-width:800px){
-  .nav nav{display:none}
+  .navbar-menu{display:nome}
   .grid{grid-template-columns:repeat(2,1fr)}
   .grid.three{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}

@@ -1,4 +1,3 @@
-
 :root{
   --brown:#74371C;
   --gold:#816000;
@@ -9,6 +8,7 @@
   --line:#e3e8dc;
   --tint:#f1faf7;
 }
+
 *{
     box-sizing:border-box
 }
