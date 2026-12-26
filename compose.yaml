@@ -19,7 +19,7 @@ services:
       - target: 5000
         published: "5002"
     volumes:
-      - ./style.css:/static/style.css:ro
+      - ./style.css:/app/static/style.css:ro
 
   api-pagamentos:
     build: ./pagamentos

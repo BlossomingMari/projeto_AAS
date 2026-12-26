@@ -1,3 +1,4 @@
+<!--  
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -62,4 +63,105 @@
         });
     </script>
 </body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Xapatus - Registo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='utilizadores.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="http://localhost:5001/" class="navbar-logo">Xapatus</a>
+            <ul class="navbar-menu">
+                <li><a href="http://localhost:5001/">Descobrir</a></li>
+                <li><a href="http://localhost:5001/#sobre">Sobre</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="icons">
+                <a href="/perfil" aria-label="Conta">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+                </a>
+                <a href="#" aria-label="Carrinho">
+                    <svg viewBox="0 0 24 24"><path d="M3 4h3l3 11h9l3-8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="conta">
+        <h2>Criar Conta</h2>
+        <form id="registerForm" class="caixa">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+            <label for="confirmarPassword">Confirmar Password</label>
+            <input type="password" id="confirmarPassword" required>
+            <label for="morada">Morada</label>
+            <input type="text" id="morada">
+            <button type="submit" class="btn largo">Registar</button>
+        </form>
+        <p id="msg" class="nota" style="color: red;"></p>
+        <p class="nota">Já tens conta? <a href="/">Faz login aqui</a></p>
+    </main>
+
+    <footer id="contacto">
+        <div class="wrap foot">
+            <div>
+                <p class="logo light">Xapatus</p>
+                <p class="small">Os teus sapatos para todos os momentos.</p>
+            </div>
+            <div><h4>Descobrir</h4><a href="#">Novidades</a><a href="#">Mais procurados</a><a href="#">Mais vendidos</a></div>
+            <div><h4>Sobre</h4><a href="#">Ajuda</a><a href="#">Envios</a><a href="#">Parcerias</a></div>
+            <div><h4>Informações</h4><a href="#">Contacto</a><a href="#">Privacidade</a><a href="#">Termos e condições</a></div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const password = document.getElementById("password").value;
+            const confirmarPassword = document.getElementById("confirmarPassword").value;
+            const msg = document.getElementById("msg");
+
+            // Verifica se as passwords coincidem antes de enviar
+            if (password !== confirmarPassword) {
+                msg.innerText = "As passwords não coincidem!";
+                return;
+            }
+
+            const res = await fetch("/api/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    nome: document.getElementById("nome").value,
+                    email: document.getElementById("email").value,
+                    password: password,
+                    morada: document.getElementById("morada").value
+                })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                msg.style.color = "green";
+                msg.innerText = "Conta criada! A redirecionar...";
+                setTimeout(() => window.location.href = "/", 1000);
+            } else {
+                msg.style.color = "red";
+                msg.innerText = data.erro || "Erro no registo";
+            }
+        });
+    </script>
+</body>
+
 </html>
