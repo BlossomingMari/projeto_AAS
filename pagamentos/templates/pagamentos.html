@@ -34,17 +34,17 @@
             Cartão de crédito
           </div>
           <div class="fields">
-            <div><label for="num">Número do cartão</label><input id="num" name="numero" type="text" inputmode="numeric" autocomplete="cc-number"></div>
-            <div><label for="nome">Nome do titular</label><input id="nome" name="titular" type="text" autocomplete="cc-name"></div>
+            <div><label for="num">Número do cartão</label><input id="num" name="numero" type="text" inputmode="numeric" autocomplete="cc-number" required></div>
+            <div><label for="nome">Nome do titular</label><input id="nome" name="titular" type="text" autocomplete="cc-name" required></div>
             <div class="fields two" style="padding:0">
-              <div><label for="val">Validade (MM/AA)</label><input id="val" name="validade" type="text" autocomplete="cc-exp" placeholder="MM/AA"></div>
-              <div><label for="cvv">CVV</label><input id="cvv" name="cvv" type="text" inputmode="numeric" autocomplete="cc-csc"></div>
+              <div><label for="val">Validade (MM/AA)</label><input id="val" name="validade" type="text" autocomplete="cc-exp" placeholder="MM/AA" required></div>
+              <div><label for="cvv">CVV</label><input id="cvv" name="cvv" type="text" inputmode="numeric" autocomplete="cc-csc" required></div>
             </div>
           </div>
         </div>
 
         <h2>Dados fiscais</h2>
-        <div><label for="nif">NIF (opcional)</label><input id="nif" name="nif" type="text" inputmode="numeric"></div>
+        <div><label for="nif">NIF (opcional)</label><input id="nif" name="nif" type="text" inputmode="numeric" required></div>
 
         <h2>Morada de faturação</h2>
         <div class="box">

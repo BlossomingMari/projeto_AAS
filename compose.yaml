@@ -15,6 +15,7 @@ services:
     ports:
       - target: 5000
         published: "5003"
+
   api-pagamentos:
     build: ./pagamentos
     ports:
@@ -30,5 +31,3 @@ services:
 
 volumes:
   mongo_data:
-
- 
