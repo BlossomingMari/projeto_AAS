@@ -26,7 +26,7 @@ const toastMessageEl = document.getElementById('toastMessage');
 let toastTimer = null;
 
 function formatCurrency(value) {
-    return `$ ${value.toFixed(2)}`;
+    return `${value.toFixed(2)} €`;
 }
 
 // Mesma ilustração da vela usada no carrinho

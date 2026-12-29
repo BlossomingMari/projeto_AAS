@@ -27,7 +27,7 @@ const toastUndoBtn = document.getElementById('toastUndoBtn');
 
 // Formata valores em €
 function formatCurrency(value) {
-    return `€ ${value.toFixed(2)}`;
+    return `${value.toFixed(2)} €`;
 }
 
 // Gera ilustração SVG da vela com a cor selecionada
