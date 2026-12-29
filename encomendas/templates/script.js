@@ -1,5 +1,5 @@
 // Estado inicial do carrinho
-let cart = [{
+let cart = JSON.parse(localStorage.getItem('cart')) || [{
     id: 'spiced-mint',
     name: 'Spiced Mint Candleaf®',
     price: 9.99,
@@ -52,6 +52,7 @@ function createCandleSVG(waxColor) {
 function renderCart() {
     const totalUnits = cart.reduce((acc, item) => acc + item.quantity, 0);
     cartBadgeEl.textContent = totalUnits;
+    localStorage.setItem('cart', JSON.stringify(cart));
 
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = '';
@@ -222,8 +223,7 @@ restoreSampleBtn.addEventListener('click', () => {
 
 // Simulação de Check-out
 checkoutBtn.addEventListener('click', () => {
-    const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-    showToast(`A avançar para o Check-out (${formatCurrency(subtotal)})...`);
+    window.location.href = 'detalhes.html';
 });
 
 // Inicialização

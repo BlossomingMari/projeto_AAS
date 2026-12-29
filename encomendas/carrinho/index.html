@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xapatus — Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../templates/encomendas.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="checkout">
+        <!-- Coluna esquerda: formulário -->
+        <section class="checkout-form-side">
+            <div class="checkout-form-inner">
+                <a href="encomendas.html" class="brand-logo" aria-label="Xapatus">
+                    <span class="logo-circle">
+                        <img src="img/tenis.png" alt="Logo Xapatus" class="logo-img" />
+                    </span>
+                    <span class="brand-name">Xapatus</span>
+                </a>
+
+                <nav aria-label="Passos da encomenda">
+                    <ol class="steps">
+                        <li><a href="encomendas.html">Cart</a></li>
+                        <li class="current" aria-current="step">Details</li>
+                        <li>Shipping</li>
+                        <li>Payment</li>
+                    </ol>
+                </nav>
+
+                <form id="detailsForm">
+                    <div class="section-head">
+                        <h2><label for="contact">Contact</label></h2>
+                        <p>Do you have an account? <a href="#" class="text-link">Login</a></p>
+                    </div>
+                    <input class="field" type="text" id="contact" name="contact" placeholder="Email or mobile phone number" autocomplete="email" required />
+                    <label class="check">
+                        <input type="checkbox" name="newsletter" />
+                        Add me to Xapatus newsletter for a 10% discount
+                    </label>
+
+                    <div class="section-head">
+                        <h2>Shipping Address</h2>
+                    </div>
+                    <div class="fields">
+                        <input class="field half" type="text" name="firstName" placeholder="Name" aria-label="Name" autocomplete="given-name" required />
+                        <input class="field half" type="text" name="lastName" placeholder="Second Name" aria-label="Second Name" autocomplete="family-name" required />
+                        <input class="field full" type="text" name="address" placeholder="Address and number" aria-label="Address and number" autocomplete="street-address" required />
+                        <input class="field full" type="text" name="note" placeholder="Shipping note (optional)" aria-label="Shipping note (optional)" />
+                        <input class="field third" type="text" name="city" placeholder="City" aria-label="City" autocomplete="address-level2" required />
+                        <input class="field third" type="text" name="postalCode" placeholder="Postal Code" aria-label="Postal Code" autocomplete="postal-code" required />
+                        <label class="select-box third">
+                            <span>Province</span>
+                            <select name="province" id="province" required></select>
+                        </label>
+                        <label class="select-box full">
+                            <span>Country/Region</span>
+                            <select name="country" id="country">
+                                <option value="IT" selected>Italy</option>
+                                <option value="PT">Portugal</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="check">
+                        <input type="checkbox" name="saveInfo" />
+                        Save this information for a future fast checkout
+                    </label>
+
+                    <div class="form-actions">
+                        <a href="../templates/encomendas.html" class="back-link">Back to cart</a>
+                        <button type="submit" class="btn-checkout" id="shippingBtn">Go to shipping</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Coluna direita: resumo -->
+        <aside class="summary-side" aria-label="Resumo da encomenda">
+            <div class="summary-inner">
+                <ul class="summary-items" id="summaryItems"></ul>
+
+                <form class="coupon" id="couponForm">
+                    <input class="field" type="text" id="couponInput" placeholder="Coupon code" aria-label="Coupon code" />
+                    <button type="submit" class="coupon-btn" id="couponBtn" disabled>Add code</button>
+                </form>
+
+                <dl class="totals">
+                    <div><dt>Subtotal</dt>
+                        <dd id="subtotal"></dd>
+                    </div>
+                    <div><dt>Shipping</dt>
+                        <dd>Calculated at the next step</dd>
+                    </div>
+                    <div class="grand-total"><dt>Total</dt>
+                        <dd id="total"></dd>
+                    </div>
+                </dl>
+            </div>
+        </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
