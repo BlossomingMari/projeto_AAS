@@ -25,9 +25,9 @@ const toastEl = document.getElementById('toast');
 const toastMessageEl = document.getElementById('toastMessage');
 const toastUndoBtn = document.getElementById('toastUndoBtn');
 
-// Formata valores em USD ($ 9.99)
+// Formata valores em €
 function formatCurrency(value) {
-    return `$ ${value.toFixed(2)}`;
+    return `€ ${value.toFixed(2)}`;
 }
 
 // Gera ilustração SVG da vela com a cor selecionada
@@ -222,9 +222,7 @@ restoreSampleBtn.addEventListener('click', () => {
 });
 
 // Simulação de Check-out
-checkoutBtn.addEventListener('click', () => {
-    window.location.href = 'detalhes.html';
-});
+checkoutBtn.addEventListener('click', () => { window.location.href = '../carrinho/index.html'; });
 
 // Inicialização
 renderCart();
