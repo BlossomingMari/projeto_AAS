@@ -7,6 +7,16 @@ uri = os.getenv("MONGO_URI", "mongodb://mongo:27017/")
 cliente = MongoClient(uri, serverSelectionTimeoutMS=3000)
 colecao = cliente["loja"]["produtos"]
 
+if colecao.count_documents({}) == 0:
+    colecao.insert_many([
+        {"id": 1, "nome": "Nike Air Max 90", "preco": 129.99, "tamanhos": [40, 41, 42, 43], "imagem": ""},
+        {"id": 2, "nome": "Adidas Ultraboost", "preco": 149.90, "tamanhos": [39, 40, 41, 42], "imagem": ""},
+        {"id": 3, "nome": "Puma Suede Classic", "preco": 79.50, "tamanhos": [38, 39, 40, 41], "imagem": ""},
+        {"id": 4, "nome": "New Balance 574", "preco": 99.99, "tamanhos": [40, 41, 42, 44], "imagem": ""},
+        {"id": 5, "nome": "Vans Old Skool", "preco": 69.90, "tamanhos": [37, 38, 39, 40, 41], "imagem": ""},
+    ])
+
+
 def obter_produtos():
     return list(colecao.find({}, {"_id": 0, "nome": 1, "preco": 1, "imagem": 1}))
 
